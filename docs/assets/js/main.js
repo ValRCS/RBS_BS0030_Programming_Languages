@@ -1,0 +1,6 @@
+"use strict";
+const present=document.querySelector('#present');
+if(present)present.addEventListener('click',()=>{const active=document.body.classList.toggle('classroom');present.setAttribute('aria-pressed',String(active));present.textContent=active?'Exit classroom mode':'Classroom mode';});
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const code=document.getElementById(button.dataset.copy);try{await navigator.clipboard.writeText(code.textContent);button.textContent='Copied';}catch{button.textContent='Select and copy code manually';}}));
+const run=document.getElementById('run-trace');
+if(run)run.addEventListener('click',()=>{const output=document.getElementById('trace-output'),feedback=document.getElementById('trace-feedback'),prediction=document.getElementById('prediction').value;const order=[];run.disabled=true;feedback.textContent='';const log=x=>{order.push(x);output.textContent=order.join(' → ');};log('A');queueMicrotask(()=>log('M'));setTimeout(()=>{log('T');feedback.textContent=prediction?(prediction===order.join(' ')?'Correct prediction.':'Compare your prediction with the observed order.'):'Try predicting the order before the next run.';run.disabled=false;},0);log('B');});
