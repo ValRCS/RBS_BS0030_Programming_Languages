@@ -1,0 +1,61 @@
+/* Week 13 only: reuse the shared course palette and layout primitives. */
+.week13 .week-layout{width:min(1540px,calc(100% - 2rem));grid-template-columns: minmax(160px, .75fr) minmax(0, 3.6fr) minmax(175px, .85fr);gap:1rem}
+.week13 .week-layout article{min-width:0}
+.week13 .toc,.week13 .resources{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;font-size:.88rem}
+.week13 .toc a,.week13 .resources a{display:block;line-height:1.35;padding:.35rem .25rem;overflow-wrap:anywhere}
+.week13 .toc a[aria-current="location"]{background:#e5edf8;border-left:3px solid var(--accent);font-weight:700}
+.week13 .resources h2{font-size:1.2rem;margin-top:0}
+.week13 .resources h3{font-size:1rem;margin-bottom:.3rem}
+.week13 .resources dt{font-weight:700}
+.week13 .resources dd{margin:0 0 .6rem;color:#465970}
+.week13 .lead{font-size:1.35em;line-height:1.4}
+.week13 .panel h2,.week13 .panel h3,.week13 .panel h4{line-height:1.25}
+.week13 .callout{border-left:4px solid var(--accent);background:#eff5fc;padding:.8rem 1rem;margin:1rem 0}
+.week13 .controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.7rem 0}
+.week13 button.secondary{background:white;color:var(--navy);border:1px solid #8da3bc}
+.week13 button:disabled{opacity:.55;cursor:not-allowed}
+.week13 .experiment{padding:1rem;border:1px solid #aebed0;border-radius:.65rem;background:#f7faff;margin:1.2rem 0}
+.week13 .experiment h3{margin-top:0}
+.week13 .compare,.week13 .stepper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:stretch}
+.week13 .mini{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.8rem;min-width:0}
+.week13 .mini h4,.week13 .mini h5{margin:0 0 .5rem;font-size:1em}
+.week13 .mini output{overflow-wrap:anywhere}
+.week13 .flow{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.week13 .flow span,.week13 .influences span,.week13 .influences strong{background:#e5edf8;border:1px solid #aebed0;padding:.4rem .7rem;border-radius:.3rem;text-align:center}
+.week13 .flow.horizontal{flex-direction:row;justify-content:center;flex-wrap:wrap}
+.week13 .counter{text-align:center}
+.week13 .counter output{display:block;font-size:2.5em;font-weight:700;font-variant-numeric:tabular-nums}
+.week13 .influences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.week13 .influences strong{grid-column:1/-1;background:#fff0bd}
+.week13 .timebar{display:flex;gap:.25rem;align-items:stretch}
+.week13 .timebar span{background:#e1ecf7;padding:.45rem;flex:1;text-align:center;border-radius:.3rem}
+.week13 .timebar .work{flex:3;background:#f7dddd}
+.week13 .timebar .idle{flex:3;background:#fff0bd}
+.week13 details{border:1px solid var(--line);border-radius:.5rem;background:white;padding:.65rem .85rem;margin:.75rem 0;scroll-margin-top:1rem}
+.week13 details summary{font-weight:650;cursor:pointer;color:var(--navy)}
+.week13 details[open] summary{margin-bottom:.5rem}
+.week13 .timeline li{padding:.25rem 0}
+.week13 .table-wrap{overflow:auto}
+.week13 table{border-collapse:collapse;width:100%;font-size:.92em}
+.week13 td,.week13 th{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);vertical-align:top}
+.week13 .input-grid{display:grid;grid-template-columns:1fr .65fr 1fr;gap:.6rem}
+.week13 .input-grid select,.week13 textarea{display:block;width:100%;margin-top:.25rem}
+.week13 textarea{font:inherit;font-family:ui-monospace,Consolas,monospace;padding:.6rem;border:1px solid #8da3bc;border-radius:.4rem;background:white;color:var(--ink)}
+.week13 .quiz-item{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1rem;padding:.8rem;min-width:0}
+.week13 .quiz-item legend{font-weight:700;padding:0 .3rem}
+.week13 .choice{display:block;padding:.25rem 0;cursor:pointer}
+.week13 .quiz-feedback:empty{display:none}
+.week13 .quiz-feedback{font-weight:600}
+.week13 .class-controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:white;padding:.65rem;z-index:20;box-shadow:0 -2px 8px #0002}
+.week13 .class-controls[hidden]{display:none}
+.week13.classroom .week-layout{display:block;width:min(1500px,calc(100% - 2rem));padding-bottom:6rem}
+.week13.classroom .resources,.week13.classroom .toc{display:none}
+.week13.classroom .lecture-section{scroll-margin-top:1rem;min-height:55vh}
+.week13.classroom .panel{font-size:clamp(1.2rem,1.8vw,1.65rem)}
+.week13.classroom pre{font-size:.95em}
+.week13.classroom .experiment{padding:1.1rem}
+.week13 :is(summary,textarea,input):focus-visible{outline:3px solid #c68b21;outline-offset:3px}
+.week13 pre{overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:1100px){.week13 .week-layout{grid-template-columns:180px minmax(0,1fr)}.week13 .resources{grid-column:2;position:static;max-height:none;overflow:visible}}
+@media(max-width:760px){.week13 .week-layout{grid-template-columns:minmax(0,1fr)}.week13 .toc,.week13 .resources{grid-column:1;position:static;max-height:none}.week13 .compare,.week13 .stepper,.week13 .input-grid,.week13 .influences{grid-template-columns:1fr}.week13.classroom .week-layout{padding-bottom:9rem}.week13 .class-controls{font-size:.85rem}}
+@media print{.week13 .class-controls,.week13 .resources,.week13 .controls,.week13 .experiment button{display:none!important}.week13 .week-layout{display:block}.week13 .panel{break-inside:auto}.week13 pre{background:#eee;color:#111}}

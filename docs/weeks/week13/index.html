@@ -1,5 +1,227 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Event-Driven Programming | BS0030</title><link rel="stylesheet" href="../../assets/css/style.css"><script defer src="../../assets/js/main.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav"><a class="brand" href="../../index.html">BS0030 <small>Programming Languages · RBS / RTU</small></a><nav aria-label="Main navigation"><a href="../../index.html#weeks">Weeks</a><a href="../../resources/index.html">Resources</a><a href="../../assessment/index.html">Assessment</a><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages">GitHub</a></nav><button type="button" id="present" aria-pressed="false">Classroom mode</button></div></header><main id="main"><div class="shell lesson"><aside class="toc"><strong>Week 13 · Event-driven</strong><nav aria-label="On this page"><a href="#overview">Overview</a><a href="#concepts">Concepts</a><a href="#demo">Demonstration</a><a href="#practice">Practical work</a><a href="#reading">Reading</a></nav></aside><article><section id="overview" class="panel"><span class="eyebrow">Week 13 · 30 Nov 2026 · JavaScript / TypeScript</span><h1>Event-Driven Programming</h1><p class="status">Pilot lesson — partial content</p><p>Builds on Week 12: Concurrency II.</p><h2>Learning objective</h2><p>Distinguish synchronous event dispatch from deferred callbacks and trace microtasks.</p></section><section id="concepts" class="panel"><h2>Concepts</h2><p>Events, callbacks, closures, event loop, async I/O and inversion of control.</p><p>Go uses independently scheduled goroutines and channels; JavaScript event sources invoke registered functions. An event-driven design does not necessarily imply asynchronous execution or parallelism.</p></section><section id="demo" class="panel"><h2>Experiment: event-loop ordering</h2><p>Predict the output before running this fixed browser JavaScript example. This is real execution, not a Node.js phase simulator.</p><pre><code id="trace-code">console.log('A');
-queueMicrotask(() =&gt; console.log('M'));
-setTimeout(() =&gt; console.log('T'), 0);
-console.log('B');</code></pre><label for="prediction">Your prediction</label><select id="prediction"><option value="">Choose output order</option><option>A M B T</option><option>A B T M</option><option>A B M T</option></select> <button type="button" data-copy="trace-code">Copy code</button> <button type="button" id="run-trace">Run trace</button><pre id="trace-output" aria-live="polite">Output will appear here.</pre><p id="trace-feedback" role="status"></p><details><summary>Explanation</summary><p>Synchronous code runs to completion. After the current task, the microtask runs before the timer task in this example. Timers indicate eligibility, not guaranteed exact execution times.</p></details><p>Ordinary Node EventEmitter listeners run synchronously in registration order; this browser example demonstrates deferred scheduling, not EventEmitter dispatch.</p></section><section id="practice" class="panel"><h2>Practical work</h2><p>Build an event bus, trace callbacks and validate typed payloads.</p><p><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/labs/week13/README.md">Lab instructions on GitHub</a> · <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/lectures/week13/lecture.md">Public lecture notes</a></p><p>Follow the course repository for the designated Codespace and ORTUS for official requirements.</p></section><section id="reading" class="panel"><h2>Reading and references</h2><p>Suggested reading: Sebesta, <i>Concepts of Programming Languages</i>, 12th ed., §14.5; §9.12. Access through Pearson/ORTUS; section references are preferred over page numbers.</p><p><a href="https://nodejs.org/api/events.html">Node events</a></p><p>Next: Week 14, Asynchronous Programming and Synthesis.</p></section><nav class="pager" aria-label="Week navigation"><a href="../../weeks/week12/index.html">← Previous week</a><a href="../../index.html#weeks">All weeks</a><a href="../../weeks/week14/index.html">Next week →</a></nav></article></div></main><footer><div class="shell">BS0030 · Fall 2026 · Riga Business School / Riga Technical University · <a href="https://ortus.rtu.lv/">ORTUS</a> · <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages">Course repository</a></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 13 · Event-Driven Programming | BS0030</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="week13.css">
+  <script defer src="../../assets/js/main.js"></script>
+  <script defer src="week13.js"></script>
+</head>
+<body class="week13">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell nav">
+  <a class="brand" href="../../index.html">BS0030 <small>Programming Languages · RBS / RTU</small></a>
+  <nav aria-label="Main navigation"><a href="../../index.html#weeks">Weeks</a><a href="../../resources/index.html">Resources</a><a href="../../assessment/index.html">Assessment</a><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages">GitHub</a></nav>
+  <div class="controls"><button type="button" id="present" aria-pressed="false">Classroom mode</button><button type="button" id="fullscreen">Fullscreen</button></div>
+</div></header>
+<noscript><p class="shell">All explanations remain available. Enable JavaScript for the experiments and classroom controls.</p></noscript>
+<main id="main">
+<div class="shell lesson week-layout">
+<aside class="toc" aria-label="Lecture navigation">
+  <strong>Week 13 · 30 November</strong>
+  <nav id="section-nav" aria-label="On this page">
+    <a href="#overview">01 · Overview</a><a href="#concepts">02 · Events</a><a href="#functions">03 · Functions</a><a href="#dispatch">04 · Dispatch</a><a href="#demo">05 · Event loop</a><a href="#blocking">06 · Async I/O</a><a href="#errors">07 · Errors</a><a href="#typing">08 · Types</a><a href="#check">09 · Self-check</a><a href="#practice">10 · Workshop</a>
+  </nav>
+  <hr><a href="../week12/index.html">← Week 12: Go</a><a href="../week14/index.html">Week 14: Async →</a>
+</aside>
+<article id="lecture">
+<section id="overview" class="panel lecture-section">
+  <span class="eyebrow">Week 13 · 30 Nov 2026 · JavaScript / TypeScript</span>
+  <h1>Event-driven programming</h1>
+  <p class="lead">What happens when a program no longer determines when its next meaningful computation begins?</p>
+  <p>90-minute lecture · 90-minute practical · seventh programming approach</p>
+  <h2>Learning outcomes</h2>
+  <ul><li>Register and remove listeners; explain inversion of control and closures.</li><li>Distinguish synchronous event dispatch from deferred callbacks; predict task and microtask ordering.</li><li>Explain blocking, asynchronous I/O and callback error boundaries.</li><li>Distinguish TypeScript static checking from runtime validation.</li></ul>
+  <div class="callout"><strong>Today's question:</strong> Who controls when your function runs? Next week: how do we compose the results of deferred work?</div>
+  <h3>From Week 12 to Week 13</h3>
+  <div class="compare"><div class="mini"><h4>Go · message passing</h4><div class="flow"><span>Goroutines</span><b>↓</b><span>Channel</span><b>↓</b><span>Collector</span></div><p>Independently scheduled computations coordinate through communication.</p></div><div class="mini"><h4>JavaScript · event-driven</h4><div class="flow"><span>Event source</span><b>↓</b><span>Dispatch</span><b>↓</b><span>Registered handlers</span></div><p>Event sources invoke supplied behavior. An event does not imply a new thread.</p></div></div>
+  <p>These are not mutually exclusive paradigms. Go can be event-driven; JavaScript hosts can support parallel workers. A long synchronous JS handler delays other work on its execution thread.</p>
+  <details id="history"><summary>Explore: history of JavaScript</summary><ol class="timeline"><li><strong>1958 — Lisp:</strong> functional and symbolic computation.</li><li><strong>1975 — Scheme:</strong> lexical scope and first-class procedures.</li><li><strong>1987 — Self:</strong> prototype-based objects.</li><li><strong>1995 — JavaScript:</strong> created at Netscape by Brendan Eich; Java-like surface syntax, Scheme-inspired functions and Self-inspired objects.</li><li><strong>1997 — ECMAScript:</strong> first standardized edition.</li><li><strong>2009 — Node.js:</strong> a general-purpose JavaScript runtime outside the browser.</li><li><strong>2012 — TypeScript:</strong> static analysis for JavaScript.</li><li><strong>2015 — ES2015:</strong> let, const, arrows, classes, modules and standardized promises.</li><li><strong>2017 — ES2017:</strong> async functions and await.</li></ol><p>Academic reading: <a href="https://doi.org/10.1145/3386327">Wirfs-Brock &amp; Eich, JavaScript: The First 20 Years (2020)</a>.</p></details>
+  <details id="hosts"><summary>Explore: browser JavaScript versus Node.js</summary><p>ECMAScript specifies the language. Engines implement it; hosts expose APIs. JavaScript is not synonymous with the DOM or Node.js.</p><div class="compare"><div class="mini"><h4>Browser</h4><p>DOM, UI events, Web APIs, Web Workers; browser security model.</p><code>document.querySelector("button")</code></div><div class="mini"><h4>Node.js</h4><p>V8, OS integration, filesystem, EventEmitter, worker threads.</p><code>require("node:events")</code></div></div><p>Both provide functions, arrays, JSON, promises, timers and (in modern Node) fetch. Timers, console and fetch are host APIs. Node does not provide the browser DOM by default.</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model">MDN execution model</a> · <a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick">Node event loop</a></p></details>
+  <details id="engines"><summary>Explore: execution engines and the Week 2 connection</summary><p>Modern engines parse source, construct internal representations and may interpret bytecode, profile execution and compile optimized machine code. Exact pipelines vary by engine. Garbage collection manages unreachable allocations. ECMAScript specifies semantics, not one implementation strategy.</p><p>Recall tokens, ASTs and the distinction between language and implementation.</p></details>
+</section>
+<section id="concepts" class="panel lecture-section">
+  <span class="eyebrow">0–15 min · Events and control</span><h2>Events and inversion of control</h2>
+  <p>An event is a notification that something occurred. A listener is a function registered to react to it. Registration is not invocation; the event source controls when the listener is called.</p>
+  <pre><code id="browser-code">function handleClick(event) {
+  console.log("Button clicked");
+}
+button.addEventListener("click", handleClick);
+// Later, with the same function reference:
+button.removeEventListener("click", handleClick);</code></pre>
+  <div class="experiment"><h3>Experiment 1 · Real browser events</h3><p>Predict what happens after removing the listener. The event source is an actual button; the handler is attached and detached using DOM APIs.</p>
+    <div class="controls"><button id="event-fire" type="button">Click event source</button><button id="event-toggle" type="button" aria-pressed="true">Unsubscribe</button><button id="event-reset" class="secondary" type="button">Reset</button><button data-copy="browser-code" class="secondary" type="button">Copy code</button></div>
+    <p id="event-state" role="status">Listener registered.</p><pre id="event-output" aria-live="polite">Waiting for events…</pre>
+  </div>
+  <details><summary>Explain: who controls invocation?</summary><p>The event source calls the listener when it dispatches the event. You supply behavior now for invocation later. A newly created arrow function with identical source text is a different function object and cannot remove the original listener.</p></details>
+  <div class="callout"><strong>Distinguish:</strong> event-driven design, deferred execution and parallel execution are separate properties.</div>
+</section>
+<section id="functions" class="panel lecture-section">
+  <span class="eyebrow">15–35 min · Functions and state</span><h2>Functions are values; closures retain bindings</h2>
+  <p>Pass functions as arguments, return them, assign them to names or store them in data. An event listener is a first-class function. A closure retains access to its lexical environment, not a frozen snapshot.</p>
+  <pre><code id="closure-code">function makeCounter() {
+  let count = 0;
+  return () =&gt; ++count;
+}
+const a = makeCounter();
+const b = makeCounter();</code></pre>
+  <div class="experiment"><h3>Experiment 2 · Independent closures</h3><p>Predict the output from a(), a(), b(), a(). Then try it.</p><div class="compare"><div class="mini counter"><code>a()</code><output id="count-a">0</output><button type="button" id="call-a">Call a</button></div><div class="mini counter"><code>b()</code><output id="count-b">0</output><button type="button" id="call-b">Call b</button></div></div><div class="controls"><button id="closure-reset" class="secondary" type="button">Create new closures</button><button data-copy="closure-code" class="secondary" type="button">Copy code</button></div><pre id="closure-output" aria-live="polite">No calls yet.</pre></div>
+  <pre><code>const state = { count: 0 };
+state.count += 1;
+// state = { count: 2 }; // TypeError if executed</code></pre>
+  <p><code>const</code> prevents reassignment of a binding, not mutation of a referenced object. Compare Kotlin <code>val</code> and Clojure's immutable persistent collections.</p>
+  <details id="lisp"><summary>Explore: JavaScript — Lisp in C clothing?</summary>
+  <div class="influences"><span>Scheme · functions &amp; closures</span><span>C / Java · surface syntax</span><span>Self · prototypes</span><strong>↓ JavaScript ↓</strong></div>
+  <p>This analogy emphasizes Scheme-inspired first-class functions and lexical closures beneath C-like syntax. It is not a classification: JavaScript lacks Lisp's general homoiconicity and macro system, and its arrays and objects are mutable by default. Clojure is a later Lisp dialect, not a historical influence on JavaScript.</p>
+  <div class="compare"><div><h4>Clojure</h4><pre><code>(map #(* % 2) [1 2 3 4])
+(defn multiplier [n]
+  (fn [x] (* n x)))
+((multiplier 3) 10)</code></pre></div><div><h4>JavaScript</h4><pre><code>[1, 2, 3, 4].map(x =&gt; x * 2)
+const multiplier =
+  n =&gt; x =&gt; n * x;
+multiplier(3)(10)</code></pre></div></div>
+  <p>Both transformations produce 2, 4, 6, 8 and both multipliers produce 30. Clojure map normally returns a lazy sequence; JavaScript array map is eager. A stateful Clojure counter would use an explicit state mechanism such as an atom.</p>
+  <h4>Same pipeline, different syntax</h4><div class="compare"><pre><code>(-&gt;&gt; [1 2 3 4 5 6]
+     (filter even?)
+     (map #(* % %))
+     (reduce +))</code></pre><pre><code>[1, 2, 3, 4, 5, 6]
+  .filter(x =&gt; x % 2 === 0)
+  .map(x =&gt; x * x)
+  .reduce((a, b) =&gt; a + b, 0)</code></pre></div>
+  <p>Both produce 56. This is a functional style supported by JavaScript, not a guarantee of purity or immutability.</p><p><a href="https://clojurescript.org/">ClojureScript</a> targets the JavaScript ecosystem while preserving a Lisp-oriented programming model.</p></details>
+  <details id="syntax"><summary>Explore: JavaScript syntax for experienced programmers</summary><div class="table-wrap"><table><thead><tr><th>Concept</th><th>Example</th><th>Comparison</th></tr></thead><tbody><tr><td>Bindings</td><td><code>let n = 0; const x = 1;</code></td><td>Python names / Kotlin val</td></tr><tr><td>Arrays / objects</td><td><code>[1, 2]; {id: 1}</code></td><td>Python lists / dictionaries (not identical)</td></tr><tr><td>Arrow</td><td><code>x =&gt; x * 2</code></td><td>Clojure fn, Python lambda</td></tr><tr><td>Destructuring</td><td><code>const {id} = book;</code></td><td>Clojure destructuring</td></tr><tr><td>Spread</td><td><code>{...book, id: 2}</code></td><td>Shallow copy; nested objects shared</td></tr><tr><td>Iteration</td><td><code>for (const x of xs)</code></td><td>Python for-in</td></tr><tr><td>Equality</td><td><code>a === b</code></td><td>Strict equality; objects by identity</td></tr></tbody></table></div><p>Prefer const or let over legacy function-scoped var. Arrow functions capture lexical this; ordinary functions have call-dependent this. See <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">MDN JavaScript Guide</a>.</p></details>
+  <details id="objects"><summary>Explore: prototypes and classes</summary><p>JavaScript objects can delegate property lookup along a prototype chain. Class syntax works with this prototype-based model; compare Kotlin's class-based approach. Objects compare by identity rather than structural equality with ===. Object spread is shallow.</p><pre><code>const base = { greet: () =&gt; "hello" };
+const child = Object.create(base);
+console.log(child.greet()); // hello</code></pre></details>
+  <details id="modules"><summary>Explore: modules and the ecosystem</summary><p>ECMAScript modules use import/export; Node also supports CommonJS require/module.exports. The course uses .cjs for the Node event lab, so its module interpretation is explicit. npm manages packages; frameworks and bundlers are optional tooling, not part of ECMAScript.</p></details>
+</section>
+<section id="dispatch" class="panel lecture-section">
+  <span class="eyebrow">15–35 min · Dispatch and lifecycle</span><h2>One event, multiple subscribers</h2>
+  <pre><code id="node-code">const { EventEmitter } = require("node:events");
+const bus = new EventEmitter();
+bus.on("notice", value =&gt; console.log(value));
+bus.emit("notice", "Ada");
+console.log("done");</code></pre>
+  <p><strong>Node.js:</strong> ordinary EventEmitter listeners execute synchronously in registration order. This example logs Ada, then done. Run it in the Core Codespace, not directly in the browser.</p>
+  <button type="button" class="secondary" data-copy="node-code">Copy Node example</button>
+  <div class="experiment"><h3>Experiment 3 · Subscriber ordering</h3><p>Browser analogue using a native EventTarget, not Node EventEmitter. Register A/B in either order; remove A by its original reference; observe dispatch boundaries.</p><div class="controls"><button id="bus-ab" type="button">Register A → B</button><button id="bus-ba" type="button">Register B → A</button><button id="bus-remove" class="secondary" type="button">Remove A</button><button id="bus-emit" type="button">Dispatch</button><button id="bus-reset" class="secondary" type="button">Reset</button></div><p id="bus-state" role="status">No listeners registered.</p><pre id="bus-output" aria-live="polite">Waiting for dispatch…</pre></div>
+  <p>For cleanup in Node, use <code>bus.off(name, handler)</code> with the original function reference. <code>once</code> registers a one-time listener.</p>
+  <h3>Functional core, event-driven shell</h3>
+  <div class="flow horizontal"><span>Event source</span><b>→</b><span>Handler</span><b>→</b><span>Pure decision</span><b>→</b><span>Effect / audit</span></div>
+  <pre><code>const isWarm = temperature =&gt; temperature &gt; 20;
+// Pure decision: no logging, no mutation.
+// A handler may call it and then display the result.</code></pre>
+  <p>Keep computation independently testable; place logging, state updates and I/O in the surrounding shell. The lab applies this principle to library lending without publishing its full solution here.</p>
+</section>
+<section id="demo" class="panel lecture-section">
+  <span class="eyebrow">35–60 min · Scheduling</span><h2>The event loop</h2>
+  <p>Synchronous code runs to completion on its execution thread. Hosts schedule work; microtasks run at checkpoints before subsequent tasks in the standalone browser examples below. Timers indicate eligibility, not exact execution deadlines.</p>
+  <div class="experiment"><h3>Experiment 4 · Predict, run, step</h3>
+    <label for="scenario">Scenario</label><select id="scenario"><option value="mixed">Microtask and timer</option><option value="timer">Deferred timer</option><option value="nested">Nested timer callbacks</option><option value="chain">Finite microtask chain</option><option value="sync">Synchronous statements</option></select>
+    <pre><code id="trace-code">console.log("A");
+queueMicrotask(() =&gt; console.log("M"));
+setTimeout(() =&gt; console.log("T"), 0);
+console.log("B");</code></pre>
+    <label for="prediction">Predict the output</label><select id="prediction"><option value="">Choose before running</option></select>
+    <div class="controls"><button id="run-actual" type="button">Run actual browser code</button><button id="trace-reset" class="secondary" type="button">Reset trace</button><button data-copy="trace-code" class="secondary" type="button">Copy code</button></div>
+    <pre id="trace-output" aria-live="polite">Output will appear here.</pre><p id="trace-feedback" role="status"></p>
+    <h4>Conceptual stepper · separate from real execution</h4>
+    <div class="stepper"><div class="mini"><h5>Current execution</h5><output id="step-stack">Script ready</output></div><div class="mini"><h5>Microtasks</h5><output id="step-micro">Empty</output></div><div class="mini"><h5>Pending timer / task</h5><output id="step-timer">Empty</output></div><div class="mini"><h5>Output so far</h5><output id="step-log">—</output></div></div>
+    <p id="step-note" aria-live="polite">Choose Next step to inspect the trace.</p><div class="controls"><button id="step-back" class="secondary" type="button">Back</button><button id="step-next" type="button">Next step</button><button id="step-reset" class="secondary" type="button">Restart stepper</button><span id="step-position"></span></div>
+  </div>
+  <details><summary>Explain: A, B, M, T</summary><p>A and B execute in the current task. After it completes, M runs at the microtask checkpoint; T is an eligible timer callback that runs in a later task. This is a simplified browser trace, not a full Node phase diagram or a universal ordering rule for every host API.</p></details>
+  <details id="advanced-loop"><summary>Explore: Node phases, workers and starvation</summary><p>Node has event-loop phases, a separate process.nextTick mechanism and host-specific ordering details. Browsers can render between tasks. An unbounded chain of microtasks may starve tasks and rendering. Never execute an infinite microtask chain. Workers can run JS separately; async syntax alone does not parallelize CPU work.</p><p><a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick">Node event loop, timers and nextTick</a></p></details>
+</section>
+<section id="blocking" class="panel lecture-section">
+  <span class="eyebrow">35–60 min · Responsiveness</span><h2>Blocking versus asynchronous I/O</h2>
+  <p>A host may handle I/O while JavaScript executes other callbacks. Long synchronous computation blocks progress on that thread; parallel workers are a different mechanism.</p>
+  <div class="compare"><div class="mini"><h4>Blocking</h4><div class="timebar"><span class="work">CPU work</span><span>Click</span></div><p>Other handlers wait.</p></div><div class="mini"><h4>Deferred operation</h4><div class="timebar"><span>Start</span><span class="idle">Pending</span><span>Result</span></div><p>Other events can run while waiting.</p></div></div>
+  <div class="experiment"><h3>Experiment 5 · Observe responsiveness</h3><p>The heartbeat is a real interval. Compare a bounded synchronous busy loop (600 ms) with a 600 ms timer that simulates waiting for I/O. The timer is not real I/O. Click Ping while the operation is pending.</p><div class="controls"><button id="heartbeat-toggle" type="button">Start heartbeat</button><button id="block-run" type="button">Block 600 ms</button><button id="delay-run" type="button">Defer 600 ms</button><button id="ping" class="secondary" type="button">Ping</button><button id="block-reset" class="secondary" type="button">Reset</button></div><p>Heartbeat: <output id="heartbeat-count">0</output> · largest observed interval: <output id="heartbeat-gap">—</output></p><pre id="block-output" aria-live="polite">Start the heartbeat, then run an experiment.</pre></div>
+  <details><summary>Explore: a real local fetch</summary><p>Run a same-origin request for a tiny teaching fixture. The browser may cache it; elapsed time is not a benchmark. Promise composition is next week's topic.</p><button id="fetch-run" type="button">Fetch local JSON</button><pre id="fetch-output" aria-live="polite">Not requested.</pre></details>
+</section>
+<section id="errors" class="panel lecture-section">
+  <span class="eyebrow">60–80 min · Failure boundaries</span><h2>Errors in deferred callbacks</h2>
+  <p>An outer try/catch around timer registration cannot catch an exception thrown by a callback after that stack has returned. Put the boundary where the deferred work runs, or use an API's error convention.</p>
+  <pre><code>try {
+  setTimeout(() =&gt; {
+    try { throw new Error("failure"); }
+    catch (error) { console.log(error.message); }
+  }, 0);
+} catch (error) {
+  console.log("outer", error.message);
+}</code></pre>
+  <div class="experiment"><h3>Experiment 6 · When is an error caught?</h3><p>Predict which catch runs. The deferred error is safely handled inside its callback.</p><button id="error-run" type="button">Run error trace</button><pre id="error-output" aria-live="polite">Waiting…</pre></div>
+  <pre><code>const fs = require("node:fs");
+fs.readFile("data.txt", "utf8", (error, text) =&gt; {
+  if (error) { console.error(error.message); return; }
+  console.log(text);
+});</code></pre>
+  <p>Error-first callbacks are a Node API convention, not JavaScript syntax. Dependent callbacks become nested, with error handling repeated at each stage. Week 14 introduces promises and async/await to compose eventual results.</p>
+</section>
+<section id="typing" class="panel lecture-section">
+  <span class="eyebrow">60–80 min · Types and reliability</span><h2>Dynamic typing, coercion and TypeScript</h2>
+  <pre><code>let value = 3;
+value = "three";
+console.log(typeof value); // string</code></pre>
+  <p>Types belong to runtime values, not permanently to JavaScript bindings. Operators may perform implicit conversion. Prefer intentional conversions and strict equality when appropriate.</p>
+  <div class="experiment"><h3>Experiment 7 · Coercion laboratory</h3><div class="input-grid"><label>Left operand<select id="left-value"></select></label><label>Operator<select id="operator"><option>+</option><option>-</option><option>*</option><option>==</option><option>===</option></select></label><label>Right operand<select id="right-value"></select></label></div><pre id="coercion-output" aria-live="polite">Choose operands.</pre><p>Predict the result and type before changing an operand. Compare writability with reliability (Sebesta §1.3, §7.4).</p></div>
+  <h3>Static checks versus runtime evidence</h3>
+  <pre><code>type Reading = { sensor: string; degrees: number };
+const raw: unknown = JSON.parse(text);
+// Narrow unknown before using it as a Reading.</code></pre>
+  <p>TypeScript annotations normally disappear from emitted JavaScript. An assertion (<code>raw as Reading</code>) does not validate JSON. A guard checks a specified contract, not every domain invariant or authorization rule.</p>
+  <div class="experiment"><h3>Experiment 8 · Validate a sensor reading</h3><p>Unrelated toy domain: valid JSON must be an object with a nonempty string sensor and a finite number degrees.</p><label for="json-input">JSON payload</label><textarea id="json-input" rows="5" spellcheck="false">{"sensor":"Riga","degrees":12}</textarea><div class="controls"><button id="validate-run" type="button">Validate</button><button id="validate-invalid" class="secondary" type="button">Load invalid example</button><button id="validate-reset" class="secondary" type="button">Reset</button></div><pre id="validate-output" aria-live="polite">Not validated.</pre><details><summary>Show the toy guard</summary><pre><code>function isReading(x) {
+  return typeof x === "object" &amp;&amp; x !== null &amp;&amp;
+    !Array.isArray(x) &amp;&amp;
+    typeof x.sensor === "string" &amp;&amp;
+    x.sensor.trim().length &gt; 0 &amp;&amp;
+    typeof x.degrees === "number" &amp;&amp;
+    Number.isFinite(x.degrees);
+}</code></pre></details></div>
+  <h3>Discriminated unions</h3><pre><code>type Message =
+  | { kind: "text"; body: string }
+  | { kind: "count"; value: number };
+
+function display(m: Message): string {
+  return m.kind === "text" ? m.body : String(m.value);
+}</code></pre><p>The discriminant narrows the available fields. Try changing the type in the <a href="https://www.typescriptlang.org/play">TypeScript Playground</a>. The course's lab has a separate TypeScript fixture; this browser page does not compile TypeScript.</p>
+</section>
+<section id="check" class="panel lecture-section">
+  <span class="eyebrow">80–90 min · Retrieval and transfer</span><h2>Self-check</h2><p>These original formative questions are ungraded, separate from ORTUS. Predict first, reveal explanations individually or check all. You can retry without limit.</p>
+  <div id="quiz">
+  <fieldset class="quiz-item" data-correct="1"><legend>1. Does registering a listener inherently create a thread?</legend><label class="choice"><input type="radio" name="q0" value="0"> Yes</label><label class="choice"><input type="radio" name="q0" value="1"> No</label><label class="choice"><input type="radio" name="q0" value="2"> Only in Node</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Registration supplies behavior; it does not prescribe thread creation.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>2. What is inversion of control here?</legend><label class="choice"><input type="radio" name="q1" value="0"> The handler invokes the event source every time</label><label class="choice"><input type="radio" name="q1" value="1"> The source invokes registered behavior</label><label class="choice"><input type="radio" name="q1" value="2"> The handler runs at registration</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>The event source controls invocation; registration and execution are distinct.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>3. What does const prevent?</legend><label class="choice"><input type="radio" name="q2" value="0"> All nested mutation</label><label class="choice"><input type="radio" name="q2" value="1"> Binding reassignment</label><label class="choice"><input type="radio" name="q2" value="2"> Garbage collection</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>The referenced object can remain mutable.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>4. Two calls to makeCounter create what?</legend><label class="choice"><input type="radio" name="q3" value="0"> One necessarily shared counter</label><label class="choice"><input type="radio" name="q3" value="1"> Two independent captured bindings</label><label class="choice"><input type="radio" name="q3" value="2"> Two new threads</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Each call has its own lexical environment.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="2"><legend>5. In the A/B/M/T browser trace, which order is observed?</legend><label class="choice"><input type="radio" name="q4" value="0"> A M B T</label><label class="choice"><input type="radio" name="q4" value="1"> A B T M</label><label class="choice"><input type="radio" name="q4" value="2"> A B M T</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>The current script finishes; the microtask checkpoint precedes the timer task in this trace.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>6. Which removes a registered listener?</legend><label class="choice"><input type="radio" name="q5" value="0"> A fresh arrow with identical text</label><label class="choice"><input type="radio" name="q5" value="1"> The original function reference</label><label class="choice"><input type="radio" name="q5" value="2"> Any function with the same name</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Function identity matters for listener removal.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="0"><legend>7. When do ordinary Node EventEmitter listeners execute?</legend><label class="choice"><input type="radio" name="q6" value="0"> Synchronously during emit</label><label class="choice"><input type="radio" name="q6" value="1"> In separate threads</label><label class="choice"><input type="radio" name="q6" value="2"> Only after timers</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Ordinary listeners run in registration order during emit.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>8. Can an outer try around setTimeout catch a later callback throw?</legend><label class="choice"><input type="radio" name="q7" value="0"> Yes</label><label class="choice"><input type="radio" name="q7" value="1"> No</label><label class="choice"><input type="radio" name="q7" value="2"> Only if delay is zero</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>The outer stack has returned; handle the failure within the callback or the appropriate asynchronous error channel.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="1"><legend>9. Does async syntax alone parallelize CPU-bound work?</legend><label class="choice"><input type="radio" name="q8" value="0"> Yes</label><label class="choice"><input type="radio" name="q8" value="1"> No</label><label class="choice"><input type="radio" name="q8" value="2"> Only with await</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Workers or another parallel mechanism are needed for simultaneous JavaScript computation.</p></details></fieldset>
+<fieldset class="quiz-item" data-correct="2"><legend>10. What does a TypeScript assertion do to external JSON?</legend><label class="choice"><input type="radio" name="q9" value="0"> Validates every field</label><label class="choice"><input type="radio" name="q9" value="1"> Converts values at runtime</label><label class="choice"><input type="radio" name="q9" value="2"> Supplies static type information without validation</label><button type="button" class="secondary quiz-one">Check answer</button><p class="quiz-feedback" role="status"></p><details class="quiz-explain"><summary>Explanation</summary><p>Assertions are not runtime guards.</p></details></fieldset>
+  </div><div class="controls"><button id="quiz-check" type="button">Check all</button><button id="quiz-reset" class="secondary" type="button">Reset answers</button></div><p id="quiz-score" role="status"></p>
+  <h3>Transfer question</h3><p>How would you model the same event-processing problem with Go channels or a Clojure pure pipeline? What does each approach make easier, and what does it make harder?</p>
+</section>
+<section id="practice" class="panel lecture-section">
+  <span class="eyebrow">90-minute workshop · A7 baseline</span><h2>Practical work and Week 14</h2>
+  <p>Build the local library lending event application in your own fork, using the BS0030 Core Codespace. Week 13 is an ungraded baseline; the assessed A7 deliverable (5% of the course grade) is completed in Week 14. Preserve your baseline commit for the code defence.</p>
+  <ol><li>15 min — predict synchronous event order.</li><li>15 min — implement subscription and exact-reference cleanup.</li><li>20 min — trace scheduling and callback errors.</li><li>20 min — complete runtime validation in the TypeScript fixture.</li><li>15 min — run tests and explain the pure core / event shell.</li><li>5 min — commit and preserve the baseline.</li></ol>
+  <p><a class="button" href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/labs/week13/README.md">Open workshop instructions</a> <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/labs/week14/assignment.md">A7 specification</a></p>
+  <p>Next week: promise-returning lookups, async/await, error propagation, bounded overlap, freshness and cancellation. ORTUS remains authoritative for assessment and deadlines.</p>
+  <details id="reading"><summary>Reading and references</summary><p>Core: Sebesta 12e §9.12 Closures and §14.5 Introduction to Event Handling. Suggested revision: §1.7 implementation methods, §2.18 scripting languages, §5.4–5.5 bindings and scope, §7.4 type conversions, §9.6 subprogram parameters and §15.10 functional features in imperative languages. Use Pearson/ORTUS and section titles if the Global edition differs.</p><p><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/lectures/week13/lecture.md">Public lecture notes</a> · <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/lectures/week13/javascript-typescript-supplement.md">JavaScript/TypeScript supplement</a> · <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/labs/week13/examples/event-loop-traces.cjs">Node scheduling examples</a></p><p>See the Further study sidebar for official language and runtime resources.</p></details>
+</section>
+<nav class="pager" aria-label="Week navigation"><a href="../week12/index.html">← Previous week</a><a href="../../index.html#weeks">All weeks</a><a href="../week14/index.html">Next week →</a></nav>
+</article>
+<aside class="resources panel" aria-label="Further study">
+  <h2>Further study</h2>
+  <h3>Course</h3><a href="#reading">Sebesta readings</a><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/lectures/week13/javascript-typescript-supplement.md">JS/TS supplement</a><a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages/blob/main/labs/week13/README.md">Codespace workshop</a>
+  <h3>References</h3><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">MDN JavaScript Guide</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures">MDN Closures</a><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model">MDN Execution Model</a><a href="https://nodejs.org/api/events.html">Node Events</a><a href="https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick">Node Event Loop</a><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a><a href="https://www.typescriptlang.org/play">TypeScript Playground</a><a href="https://javascript.info/">JavaScript.info</a><a href="https://tc39.es/ecma262/">ECMAScript specification</a>
+  <h3>Explore</h3><a href="#history">History</a><a href="#lisp">Lisp in C clothing</a><a href="#hosts">Browser vs Node</a><a href="#engines">Engines</a><a href="#syntax">Syntax reference</a><a href="#objects">Prototypes</a><a href="#modules">Modules</a><a href="#advanced-loop">Advanced scheduling</a>
+  <h3>Vocabulary</h3><dl><dt>Callback</dt><dd>A function supplied for invocation by other code.</dd><dt>Closure</dt><dd>A function with access to its lexical environment.</dd><dt>Dispatch</dt><dd>Delivery of an event to listeners.</dd><dt>Microtask</dt><dd>Work processed at a microtask checkpoint.</dd><dt>Inversion of control</dt><dd>Another component controls invocation.</dd></dl>
+</aside>
+</div></main>
+<nav id="class-controls" class="class-controls" aria-label="Classroom navigation" hidden><button id="prev-section" type="button">← Previous</button><span id="class-position" aria-live="polite">1 / 10</span><button id="next-section" type="button">Next →</button><button id="exit-class" class="secondary" type="button">Exit mode</button></nav>
+<footer><div class="shell">BS0030 · Fall 2026 · Riga Business School / Riga Technical University · <a href="https://ortus.rtu.lv/">ORTUS</a> · <a href="https://github.com/ValRCS/RBS_BS0030_Programming_Languages">Course repository</a></div></footer>
+</body></html>
