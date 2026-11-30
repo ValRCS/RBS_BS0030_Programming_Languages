@@ -1,0 +1,104 @@
+/* Week 14 only: reuse the shared course palette and layout primitives. */
+.week14 .week-layout{width:min(1540px,calc(100% - 2rem));grid-template-columns: minmax(160px, .75fr) minmax(0, 3.6fr) minmax(175px, .85fr);gap:1rem}
+.week14 .week-layout article{min-width:0}
+.week14 .toc,.week14 .resources{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;font-size:.88rem}
+.week14 .toc a,.week14 .resources a{display:block;line-height:1.35;padding:.35rem .25rem;overflow-wrap:anywhere}
+.week14 .toc a[aria-current="location"]{background:#e5edf8;border-left:3px solid var(--accent);font-weight:700}
+.week14 .resources h2{font-size:1.2rem;margin-top:0}
+.week14 .resources h3{font-size:1rem;margin-bottom:.3rem}
+.week14 .resources dt{font-weight:700}
+.week14 .resources dd{margin:0 0 .6rem;color:#465970}
+.week14 .lead{font-size:1.35em;line-height:1.4}
+.week14 .panel h2,.week14 .panel h3,.week14 .panel h4{line-height:1.25}
+.week14 .callout{border-left:4px solid var(--accent);background:#eff5fc;padding:.8rem 1rem;margin:1rem 0}
+.week14 .controls{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.7rem 0}
+.week14 button.secondary{background:white;color:var(--navy);border:1px solid #8da3bc}
+.week14 button:disabled{opacity:.55;cursor:not-allowed}
+.week14 .experiment{padding:1rem;border:1px solid #aebed0;border-radius:.65rem;background:#f7faff;margin:1.2rem 0}
+.week14 .experiment h3{margin-top:0}
+.week14 .compare,.week14 .stepper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:stretch}
+.week14 .mini{background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:.8rem;min-width:0}
+.week14 .mini h4,.week14 .mini h5{margin:0 0 .5rem;font-size:1em}
+.week14 .mini output{overflow-wrap:anywhere}
+.week14 .flow{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.week14 .flow span,.week14 .influences span,.week14 .influences strong{background:#e5edf8;border:1px solid #aebed0;padding:.4rem .7rem;border-radius:.3rem;text-align:center}
+.week14 .flow.horizontal{flex-direction:row;justify-content:center;flex-wrap:wrap}
+.week14 .counter{text-align:center}
+.week14 .counter output{display:block;font-size:2.5em;font-weight:700;font-variant-numeric:tabular-nums}
+.week14 .influences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.week14 .influences strong{grid-column:1/-1;background:#fff0bd}
+.week14 .timebar{display:flex;gap:.25rem;align-items:stretch}
+.week14 .timebar span{background:#e1ecf7;padding:.45rem;flex:1;text-align:center;border-radius:.3rem}
+.week14 .timebar .work{flex:3;background:#f7dddd}
+.week14 .timebar .idle{flex:3;background:#fff0bd}
+.week14 details{border:1px solid var(--line);border-radius:.5rem;background:white;padding:.65rem .85rem;margin:.75rem 0;scroll-margin-top:1rem}
+.week14 details summary{font-weight:650;cursor:pointer;color:var(--navy)}
+.week14 details[open] summary{margin-bottom:.5rem}
+.week14 .timeline li{padding:.25rem 0}
+.week14 .table-wrap{overflow:auto}
+.week14 table{border-collapse:collapse;width:100%;font-size:.92em}
+.week14 td,.week14 th{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);vertical-align:top}
+.week14 .input-grid{display:grid;grid-template-columns:1fr .65fr 1fr;gap:.6rem}
+.week14 .input-grid select,.week14 textarea{display:block;width:100%;margin-top:.25rem}
+.week14 textarea{font:inherit;font-family:ui-monospace,Consolas,monospace;padding:.6rem;border:1px solid #8da3bc;border-radius:.4rem;background:white;color:var(--ink)}
+.week14 .quiz-item{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1rem;padding:.8rem;min-width:0}
+.week14 .quiz-item legend{font-weight:700;padding:0 .3rem}
+.week14 .choice{display:block;padding:.25rem 0;cursor:pointer}
+.week14 .quiz-feedback:empty{display:none}
+.week14 .quiz-feedback{font-weight:600}
+.week14 .class-controls{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:white;padding:.65rem;z-index:20;box-shadow:0 -2px 8px #0002}
+.week14 .class-controls[hidden]{display:none}
+.week14.classroom .week-layout{display:block;width:min(1500px,calc(100% - 2rem));padding-bottom:6rem}
+.week14.classroom .resources,.week14.classroom .toc{display:none}
+.week14.classroom .lecture-section{scroll-margin-top:1rem;min-height:55vh}
+.week14.classroom .panel{font-size:clamp(1.2rem,1.8vw,1.65rem)}
+.week14.classroom pre{font-size:.95em}
+.week14.classroom .experiment{padding:1.1rem}
+.week14 :is(summary,textarea,input):focus-visible{outline:3px solid #c68b21;outline-offset:3px}
+.week14 pre{overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:1100px){.week14 .week-layout{grid-template-columns:180px minmax(0,1fr)}.week14 .resources{grid-column:2;position:static;max-height:none;overflow:visible}}
+@media(max-width:760px){.week14 .week-layout{grid-template-columns:minmax(0,1fr)}.week14 .toc,.week14 .resources{grid-column:1;position:static;max-height:none}.week14 .compare,.week14 .stepper,.week14 .input-grid,.week14 .influences{grid-template-columns:1fr}.week14.classroom .week-layout{padding-bottom:9rem}.week14 .class-controls{font-size:.85rem}}
+@media print{.week14 .class-controls,.week14 .resources,.week14 .controls,.week14 .experiment button{display:none!important}.week14 .week-layout{display:block}.week14 .panel{break-inside:auto}.week14 pre{background:#eee;color:#111}}
+
+/* Week 14 additions: visible state, accessible chart text, and capstone layouts. */
+.week14 figure{margin:1rem 0;text-align:center}
+.week14 figure img{display:block;width:100%;max-width:850px;height:auto;margin:auto}
+.week14 figcaption,.week14 .chart-caption{font-size:.87em;color:#465970;margin:.5rem 0}
+.week14 .field{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.65rem 0;font-weight:600}
+.week14 .field input[type=range]{flex:1;min-width:100px;max-width:280px;accent-color:var(--accent)}
+.week14 input[type=number]{font:inherit;width:6rem;padding:.3rem}
+.week14 output{font-variant-numeric:tabular-nums}
+.week14 .state-machine{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.week14 .state{padding:.5rem .7rem;border:2px solid #aebed0;border-radius:.5rem;background:white}
+.week14 .state.active{border-color:var(--accent);background:#dce9f8;font-weight:700}
+.week14 #state-fulfilled.active{background:#dceee0;border-color:#427751}
+.week14 #state-rejected.active{background:#f9e1e1;border-color:#a34e4e}
+.week14 .state.active::after{content:" (current)";font-size:.8em}
+.week14 .schedule{background:white;border:1px solid var(--line);border-radius:.5rem;padding:.6rem;margin:.75rem 0}
+.week14 .schedule-row{display:flex;gap:.5rem;align-items:center;margin:.45rem 0}
+.week14 .schedule-row>span:first-child{width:7.8em;flex-shrink:0;font-size:.8em}
+.week14 .schedule-row>span:last-child:not(:first-child){width:3.2em;text-align:right;font-size:.8em}
+.week14 .track{position:relative;min-width:0;flex:1;background:repeating-linear-gradient(90deg,#edf2f7 0,#edf2f7 calc(25% - 1px),#cbd7e3 calc(25% - 1px),#cbd7e3 25%);height:1.75em;border-radius:.2rem}
+.week14 .bar,.week14 .weight-bar{position:absolute;height:100%;background:#4779a8;border:1px solid #305d86;border-radius:.2rem;display:flex;align-items:center;justify-content:center;overflow:hidden;color:white;font-size:.72em;white-space:nowrap}
+.week14 .bar.waiting{background:#dce5ef;color:#304e6c;border:1px dashed #7188a0}
+.week14 .bar.running{background:#9e641d;border-color:#7c4c13}
+.week14 .bar.finished{background:#427c68;border-color:#326351}
+.week14 .stream-example{display:grid;gap:.4rem;padding:.65rem;background:#eef3f8;border-radius:.5rem}
+.week14 .stream-example div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-weight:700}
+.week14 .stream-example span{font-family:ui-monospace,monospace;font-weight:400}
+.week14 .architecture{display:grid;gap:.45rem;max-width:680px;margin:1rem auto;text-align:center}
+.week14 .architecture div{padding:.65rem;background:#e6edf6;border:1px solid #aebed0;border-radius:.4rem}
+.week14 .architecture div:nth-child(2n){background:#e5f1eb}
+.week14 .scenario{min-width:0;border:1px solid var(--line);border-radius:.5rem;margin:.85rem 0;padding:.8rem;background:#fff}
+.week14 .scenario legend{font-weight:700;padding:0 .25rem}
+.week14 .scenario-feedback:empty{display:none}
+.week14 .scenario-feedback{font-weight:650}
+.week14 .assessment-bar{display:flex;border-radius:.45rem;overflow:hidden;color:white;font-weight:700;margin:1rem 0}
+.week14 .assessment-bar span{padding:.7rem;text-align:center;background:#365f89;flex:2}
+.week14 .assessment-bar span+span{background:#735d9f;flex:1}
+.week14 progress{width:min(80%,320px);accent-color:var(--accent)}
+.week14 .a7-check:checked{accent-color:#427c68}
+.week14.classroom .schedule-row>span:first-child{width:8em}
+.week14.classroom figure img{max-height:62vh;object-fit:contain}
+@media(max-width:550px){.week14 .schedule-row>span:first-child{width:5.8em}.week14 .bar{font-size:.62em}.week14 .assessment-bar{font-size:.8em}.week14 .field input[type=range]{max-width:180px}.week14 .panel{padding:1rem}}
+@media(prefers-reduced-motion:reduce){.week14 *{scroll-behavior:auto!important;transition:none!important}}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
+<title id="title">Sequential and overlapping asynchronous work</title>
+<rect width="1200" height="400" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#242424" font-size="26">
+<text x="35" y="40" font-weight="bold">Independent operations: two ways to wait</text>
+<text x="35" y="114">Sequential</text><text x="35" y="252">Overlap</text>
+<path d="M250 70V330 M250 330H1140" stroke="#777" stroke-width="2" fill="none"/>
+<g stroke="#c93636" stroke-width="2" stroke-dasharray="6 6"><path d="M650 70V330"/><path d="M1050 70V330"/></g>
+<rect x="250" y="82" width="400" height="55" rx="8" fill="#e9b9b9"/><rect x="650" y="82" width="400" height="55" rx="8" fill="#c6d9e6"/>
+<rect x="250" y="205" width="400" height="55" rx="8" fill="#e9b9b9"/><rect x="250" y="270" width="400" height="55" rx="8" fill="#c6d9e6"/>
+<text x="425" y="117">A</text><text x="825" y="117">B</text><text x="425" y="240">A</text><text x="425" y="305">B</text>
+<text x="670" y="242">both settled</text><text x="860" y="365">time →</text>
+<text x="35" y="390" font-size="20">Illustrative durations, not a performance guarantee. Overlap is not CPU parallelism.</text>
+</g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+<title id="title">Generation guard prevents stale display</title><rect width="1200" height="360" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="25" fill="#242424">
+<text x="35" y="40" font-weight="bold">Start order differs from completion order</text>
+<text x="35" y="110">A (gen 1)</text><text x="35" y="210">B (gen 2)</text>
+<path d="M220 100H950" stroke="#c93636" stroke-width="8"/><path d="M410 200H680" stroke="#387b75" stroke-width="8"/>
+<circle cx="220" cy="100" r="10" fill="#c93636"/><circle cx="950" cy="100" r="10" fill="#c93636"/>
+<circle cx="410" cy="200" r="10" fill="#387b75"/><circle cx="680" cy="200" r="10" fill="#387b75"/>
+<text x="220" y="82">start</text><text x="410" y="182">start</text><text x="680" y="240">display B</text>
+<text x="950" y="82" text-anchor="middle">discard A</text>
+<path d="M220 290H1100" stroke="#777" stroke-width="2"/><text x="990" y="325">time →</text>
+<text x="35" y="350" font-size="20">Only the current generation may update the display. A still runs to completion.</text>
+</g></svg>
