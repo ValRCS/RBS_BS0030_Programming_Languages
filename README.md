@@ -14,30 +14,40 @@ Riga Business School · Riga Technical University (RTU)
 | **Instructor** | Valdis Saulespurens, Lecturer, RTU |
 | **Contact** | [valdis.saulespurens@rtu.lv](mailto:valdis.saulespurens@rtu.lv) |
 
+## Interactive course website (GitHub Pages)
+
+**[Open the BS0030 interactive course website](https://valrcs.github.io/RBS_BS0030_Programming_Languages/)**
+
+[Browse all 14 weeks](https://valrcs.github.io/RBS_BS0030_Programming_Languages/#weeks) · [Week 13 interactive lecture — JavaScript / TypeScript](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week13/index.html)
+
+The website complements the repository's lecture notes and practical work with browser-based learning materials. All 14 weekly pages are available for navigation; Week 13 is a complete interactive lecture, while the other weeks currently provide outlines and resource links and will be expanded over time.
+
 [Full course syllabus](syllabus/BS0030_Programming_Languages_Syllabus_Fall_2026.md)
 
 ## Weekly course materials
 
 The course schedule remains syllabus-led: SQL in Week 7, midterm in Week 8, Kotlin in Weeks 9–10, Go in Weeks 11–12, and JavaScript/TypeScript in Weeks 13–14.
 
-| Week | Lecture | Practical |
-| --- | --- | --- |
-| 5 | [Notes](lectures/week05/lecture.md) | [Lab](labs/week05/README.md) |
-| 6 | [Notes](lectures/week06/lecture.md) | [Lab](labs/week06/README.md) |
-| 7 | [Notes](lectures/week07/lecture.md) | [Lab](labs/week07/README.md) |
-| 8 | [Notes](lectures/week08/lecture.md) | [Lab](labs/week08/README.md) |
-| 9 | [Notes](lectures/week09/lecture.md) | [Lab](labs/week09/README.md) |
-| 10 | [Notes](lectures/week10/lecture.md) | [Lab](labs/week10/README.md) |
-| 11 | [Notes](lectures/week11/lecture.md) · [Goroutines supplement](lectures/week11/goroutines-supplement.md) | [Lab](labs/week11/README.md) |
-| 12 | [Notes](lectures/week12/lecture.md) | [Lab](labs/week12/README.md) |
-| 13 | [Notes](lectures/week13/lecture.md) | [Lab](labs/week13/README.md) |
-| 14 | [Notes](lectures/week14/lecture.md) | [Lab](labs/week14/README.md) |
+| Week | Lecture | Practical | Interactive page |
+| --- | --- | --- | --- |
+| 1 | Moodle | [Language-comparison demonstration](labs/week01/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week01/index.html) |
+| 2 | Moodle | [Lab](labs/week02/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week02/index.html) |
+| 3 | Moodle | [Lab](labs/week03/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week03/index.html) |
+| 4 | Moodle | [Lab](labs/week04/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week04/index.html) |
+| 5 | [Notes](lectures/week05/lecture.md) | [Lab](labs/week05/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week05/index.html) |
+| 6 | [Notes](lectures/week06/lecture.md) | [Lab](labs/week06/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week06/index.html) |
+| 7 | [Notes](lectures/week07/lecture.md) | [Lab](labs/week07/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week07/index.html) |
+| 8 | [Notes](lectures/week08/lecture.md) | [Lab](labs/week08/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week08/index.html) |
+| 9 | [Notes](lectures/week09/lecture.md) | [Lab](labs/week09/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week09/index.html) |
+| 10 | [Notes](lectures/week10/lecture.md) | [Lab](labs/week10/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week10/index.html) |
+| 11 | [Notes](lectures/week11/lecture.md) · [Goroutines supplement](lectures/week11/goroutines-supplement.md) | [Lab](labs/week11/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week11/index.html) |
+| 12 | [Notes](lectures/week12/lecture.md) | [Lab](labs/week12/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week12/index.html) |
+| 13 | [Notes](lectures/week13/lecture.md) | [Lab](labs/week13/README.md) | [Interactive lecture](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week13/index.html) |
+| 14 | [Notes](lectures/week14/lecture.md) | [Lab](labs/week14/README.md) | [Weekly page](https://valrcs.github.io/RBS_BS0030_Programming_Languages/weeks/week14/index.html) |
 
 [Midterm preparation](assessments/midterm-preparation.md) and [final preparation](assessments/final-preparation.md). Actual assessment questions, keys and instructor masters remain private.
 
 Assessed specifications: [A3](labs/week06/a3-assignment.md), [A4](labs/week07/assignment.md), [A5](labs/week10/assignment.md), [A6](labs/week12/assignment.md), [A7](labs/week14/assignment.md).
-
-Earlier practicals: [Week 1 language-comparison demonstration](labs/week01/README.md), [Week 2](labs/week02/README.md), [Week 3](labs/week03/README.md), [Week 4](labs/week04/README.md).
 
 ## Start here: fork once, use your fork all semester
 
@@ -172,6 +182,7 @@ Students keep the same GitHub fork even when they create a new Codespace for a d
 - `.devcontainer/`: five course environment definitions.
 - `scripts/`: public environment checks and Week 1 example test script.
 - `assessments/`: student-facing preparation only; assessment keys remain private.
+- `docs/`: public GitHub Pages website, including weekly navigation and interactive learning materials.
 
 Student work should be stored under each lab's `work/` directory in the student's own fork. Moodle remains the authoritative source for assessment instructions and deadlines.
 
