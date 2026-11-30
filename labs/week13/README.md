@@ -32,7 +32,7 @@ cp labs/week13/starter/* labs/week13/work/
 cp labs/week13/tests/lending.test.cjs labs/week13/work/lending.test.cjs
 ```
 
-**Do not overwrite existing student work.** In your copied `work/lending.test.cjs`, update these two imports to refer to your copies:
+**Run the copy commands only for a new work directory. Do not overwrite existing student work.** In your copied `work/lending.test.cjs`, update these two imports to refer to your copies:
 
 ```javascript
 const { allowed } = require('./lending.cjs');
@@ -48,7 +48,7 @@ node --test labs/week13/tests/*.test.cjs
 node labs/week13/starter/app.cjs
 ```
 
-The original event-listener test is expected to fail because event registration/disposal are TODOs. The TypeScript guard also rejects the valid fixture until implemented. After editing your own working copies:
+The original event-listener test is expected to fail because event registration/disposal are TODOs. The TypeScript starter compiles successfully, but running its emitted JavaScript intentionally throws Invalid borrow request until the guard is implemented. After editing your own working copies:
 
 ```bash
 node --test labs/week13/work/lending.test.cjs
@@ -59,12 +59,22 @@ node /tmp/week13-ts/types.js
 
 The TypeScript command may download the pinned teaching compiler through npm on the first run. This type-only example does not need `@types/node`.
 
+## Supplementary demonstrations
+
+Read the [JavaScript/TypeScript supplement](../../lectures/week13/javascript-typescript-supplement.md). Predict the traces, then run the independent example:
+
+```bash
+node labs/week13/examples/event-loop-traces.cjs
+```
+
+The example is not an A7 solution. The TypeScript guard is a separate fixture; test a valid request and at least two invalid variants (e.g. string ID, fractional active count, zero limit). Restore the valid fixture for the normal demonstration.
+
 ## Workshop sequence (90 minutes)
 
 1. **15 min — synchronous events.** Predict `EventEmitter.emit` order; explain why listeners do not automatically become asynchronous.
 2. **15 min — subscription lifecycle.** Register the decision and audit handlers, in that order. Remove the exact same function references during `dispose()`; verify zero remaining listeners.
 3. **20 min — scheduling and errors.** Predict a synchronous log, queued microtask and timer; distinguish a later callback exception from a synchronous `try` surrounding timer registration.
-4. **20 min — safe event data.** Complete `isBorrowRequest(value: unknown)` with an object/field check and finite-integer validation; do not rely on a TypeScript assertion to validate JSON.
+4. **20 min — safe event data.** Complete `isBorrowRequest(value: unknown)` with an object/field check and safe-integer validation (positive memberId, bookId and limit; non-negative active); do not rely on a TypeScript assertion to validate JSON.
 5. **15 min — test evidence.** Run the Node tests and TypeScript example. Explain why the pure domain function and mutable event shell are separated.
 6. **5 min — A7 baseline.** Commit working files and a brief explanation of expected listener order (decision, audit), cleanup, and scheduling.
 
