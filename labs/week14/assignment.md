@@ -23,7 +23,7 @@ Submit working source, run instructions, result evidence and your explanation in
 | 15 | Cancellation or freshness protection with evidence of cleanup. |
 | 10 | Pure core, typed/validated payload example and comparison with two previous paradigms. |
 
-Use the [lab test evidence matrix](README.md#reproducible-test-evidence) when preparing your submission. Include reproducible run commands, assertions or observed outputs and explanation of listener cleanup, input order, bounded overlap and cancellation or freshness. The supplied teaching scaffold is not a complete A7 implementation.
+Use the supplied executable batch tests (see README), plus integration tests for the event shell and your chosen cancellation/freshness strategy. Preserve the Week 13 baseline commit. The tests define a common batch interface; equivalent designs may provide a thin adapter. Use the [lab test evidence matrix](README.md#reproducible-test-evidence) when preparing your submission. Include reproducible run commands, assertions or observed outputs and explanation of listener cleanup, input order, bounded overlap and cancellation or freshness. The supplied teaching scaffold is not a complete A7 implementation.
 
 ## Assistance and authorship
 

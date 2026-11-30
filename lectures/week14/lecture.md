@@ -197,6 +197,27 @@ Without a freshness check, A can overwrite B's result.
 
 Use a request identifier or cooperative cancellation.
 
+
+## Worked overlap example
+
+![Sequential versus overlapping independent operations](diagrams/week14-overlap.svg)
+
+For independent operations, starting both before awaiting permits overlap. If B needs A's result, sequential execution is necessary. A bound of two can be implemented with batches:
+
+```javascript
+for (let i = 0; i < ids.length; i += 2) {
+  const pair = ids.slice(i, i + 2);
+  const outcomes = await Promise.allSettled(pair.map(id => lookup(id)));
+  // Consume outcomes before starting the next batch.
+}
+```
+
+This is an illustrative fragment inside an async function, not the complete assignment. A slow member of a batch delays the next batch; a worker pool can refill a freed slot instead.
+
+![Generation guard timeline](diagrams/week14-freshness.svg)
+
+Freshness prevents a logically outdated display; it does not stop the old operation or undo its effects.
+
 ## Deterministic async tests
 
 - Use local fixtures and controlled failures.
@@ -238,6 +259,39 @@ A library needs:
 
 Which models fit, and where would you combine them?
 
+
+## Integrated Week 13–14 example
+
+Run the offline Node teaching scaffold:
+
+```bash
+node labs/week14/examples/event-async-demo.cjs
+```
+
+The EventEmitter listener starts asynchronous lookups but emit() does not await them. The first search is slower; a generation check ensures only the newer search displays. The listener is removed explicitly. This example illustrates freshness, **not** cancellation or a full A7 solution.
+
+## Reactive intuition
+
+A promise settles once. An event source produces multiple notifications over time. A reactive stream represents sequences of values and introduces subscription lifecycle, transformation and potentially backpressure. Neither promises nor event listeners automatically cancel old requests.
+
+## One library, seven paradigms
+
+| Paradigm | Library use | Tradeoff to test |
+| --- | --- | --- |
+| Imperative | Orchestrate loan transaction steps | Partial state updates |
+| Functional (Clojure) | Pure eligibility checks | Side-effect boundaries |
+| Logic (Prolog) | Lending and staff constraints | Rule completeness and search cost |
+| Relational (SQL) | Monthly borrowing reports | Joins, indexes and transactions |
+| Object-oriented (Kotlin) | Encapsulate loan invariants | Validation at boundaries |
+| Concurrent (Go) | Bounded catalog workers | Cancellation and shared state |
+| Event-driven/async (JavaScript) | Responsive searches | Stale results and error handling |
+
+These are overlapping models, not mutually exclusive language capabilities. Design exercise: follow search → eligibility → loan transaction → report. Choose an abstraction for each boundary and justify a guarantee, failure mode and test.
+
+## Cancellation lifecycle
+
+Create an AbortController, pass its signal to a supporting operation, abort when needed, clean up timers and listeners, await settlement and handle rejection. A timeout winning Promise.race does not stop the losing operation. A generation guard prevents stale display but does not reclaim resources. Cooperative abort does not roll back completed side effects.
+
 ## Final-assessment preparation
 
 - Trace unfamiliar code using known concepts.
@@ -249,17 +303,10 @@ Which models fit, and where would you combine them?
 
 ## Further study
 
-- [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises).
-- [async functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function).
-- [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController).
-- Sebesta 12e Chapters 13–16 for conceptual comparison.
-
-Exercise: explain one guarantee your chosen model supplies,
-and one property that still needs validation.
-
-## Further reading in Sebesta
-
-Sebesta 12e Chapter 14 for errors/events, Chapter 13 for concurrency, §15.11 and Chapter 16 for comparative synthesis.
+- [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [Async functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function)
+- [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- Sebesta 12e Chapters 13–16 for concurrency, events and paradigm comparison; consult section titles if the Global edition differs.
 
 ## Next unit
 

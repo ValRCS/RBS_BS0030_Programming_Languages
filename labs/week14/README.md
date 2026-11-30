@@ -10,33 +10,33 @@ From a terminal run:
 node --version
 ```
 
-Commit your source and explanations under `labs/week14/work/`. Markdown code blocks below are the starter source: copy the indicated block into the named file, then edit your working copy. Generated jars, executable binaries and disposable database files are not submission evidence.
+Commit your source and explanations under `labs/week14/work/`. Copy the supplied starter into your own work folder; preserve your Week 13 baseline and do not overwrite existing work.
 
-## Offline asynchronous fixture
+## Offline asynchronous fixture and working copy
 
-Create `labs/week14/work/app.cjs` and adapt your Week 13 event shell. Use this local API:
+From the repository root, create a working directory and copy the starter **only if it does not already exist**:
 
-```javascript
-function lookup(id, { signal } = {}) {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) return reject(new Error('aborted'));
-    const abort = () => {
-      clearTimeout(timer);
-      signal?.removeEventListener('abort', abort);
-      reject(new Error('aborted'));
-    };
-    const timer = setTimeout(() => {
-      signal?.removeEventListener('abort', abort);
-      if (id < 0) reject(new Error('invalid id'));
-      else resolve({ id, title: `Book ${id}` });
-    }, 20);
-    signal?.addEventListener('abort', abort, { once: true });
-  });
-}
+```bash
+mkdir -p labs/week14/work
+cp -n labs/week14/starter/batch.cjs labs/week14/work/batch.cjs
 ```
 
-This fake API uses a uniform delay so timing is not part of the task. It removes the listener after settlement and clears the timer on abort. Call it inside an async function and handle that function's rejected promise at the entry point.
+The supplied [local lookup API](fixtures/lookup.cjs) accepts an AbortSignal and configurable delay. It rejects invalid IDs, cleans up timers/listeners and needs no network. The [controlled lookup fixture](fixtures/controlled-lookup.cjs) exposes pending IDs, explicit release, active and peak counts for deterministic tests.
 
+Implement the contract in your working copy of batch.cjs, then integrate it with your Week 13 event shell in work/app.cjs. Use your previous pure lending function, named decision/audit listeners and TypeScript guard. If the Week 13 baseline is incomplete, finish its TODOs using the Week 13 instructions and tests before integration.
+
+```bash
+node labs/week14/examples/event-async-demo.cjs
+node --unhandled-rejections=strict --test labs/week14/tests/batch.test.cjs
+```
+
+The tests initially fail because the starter is intentionally incomplete. They check empty input, limit validation, mixed outcomes, input order and a limit of two using controlled releases. If you choose freshness rather than cancellation, run the common tests with the cancellation test explicitly skipped:
+
+```bash
+A7_FRESHNESS_ONLY=1 node --unhandled-rejections=strict --test labs/week14/tests/batch.test.cjs
+```
+
+For the freshness route, supply your own deterministic old/new request test and verify listener cleanup. A skipped cancellation test is not evidence of cancellation. For either route, test the integrated application separately; these tests check only the async core.
 
 ## Reproducible test evidence
 
@@ -50,7 +50,7 @@ This fake API uses a uniform delay so timing is not part of the task. It removes
 | Abort or newer request | Clean abort settlement **or** stale display prevented |
 | Event lifecycle | Listeners removed; no duplicate handlers |
 
-Use deterministic local fixtures and assertions, not exact elapsed-time benchmarks. Timeout alone is not cancellation. See the [event-to-promise teaching scaffold](examples/event-async-demo.cjs), which does not solve the full A7.
+Use the controlled fixture to reverse completion order and inspect peak active operations; use assertions, not exact elapsed-time benchmarks. Timeout alone is not cancellation. See the [event-to-promise teaching scaffold](examples/event-async-demo.cjs), which does not solve the full A7.
 
 ## Workshop sequence (90 minutes)
 
